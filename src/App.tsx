@@ -14,7 +14,12 @@ import CardsPage from "@/pages/CardsPage.tsx";
 import InboxPage from "@/pages/InboxPage.tsx";
 import SavingPlansPage from "@/pages/SavingPlansPage.tsx";
 import TransferPage from "@/pages/payments/TransferPage.tsx";
-import PaymentPage from "@/pages/payments/PaymentPage.tsx";
+import TransactionsPage from "@/pages/TransactionsPage.tsx";
+import InvoicesPage from "@/pages/InvoicesPage.tsx";
+import InvestmentsPage from "@/pages/InvestmentsPage.tsx";
+import PromosPage from "@/pages/PromosPage.tsx";
+import PromoDetailsPage from "@/pages/PromoDetailsPage.tsx";
+import InsightsPage from "@/pages/InsightsPage.tsx";
 import "./index.css";
 
 function Dashboard() {
@@ -66,7 +71,17 @@ function App() {
             <Route path="/saving-plans" element={<SavingPlansPage />} />
             {/* Payments section routes */}
             <Route path="/payments/transfer" element={<TransferPage />} />
-            <Route path="/payments/payment" element={<PaymentPage />} />
+            {/* Transactions */}
+            <Route path="/transactions" element={<TransactionsPage />} />
+            {/* Invoices */}
+            <Route path="/invoices" element={<InvoicesPage />} />
+            {/* Investments */}
+            <Route path="/investments" element={<InvestmentsPage />} />
+            {/* Promos */}
+            <Route path="/promos" element={<PromosPage />} />
+            <Route path="/promos/:id" element={<PromoDetailsPage />} />
+            {/* Insights */}
+            <Route path="/insights" element={<InsightsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

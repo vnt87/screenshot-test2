@@ -3,10 +3,9 @@ import { Card, CardContent } from "@/components/ui/card.tsx";
 import { Badge } from "@/components/ui/badge.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { Separator } from "@/components/ui/separator.tsx";
 import { ScrollArea } from "@/components/ui/scroll-area.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar.tsx";
-import { CreditCard, Send, Landmark, Users, Plus, ChevronDown } from "lucide-react";
+import { CreditCard, Send, Landmark, Plus, ChevronDown } from "lucide-react";
 
 const contacts = [
   { id: "c1", name: "Abe Reeves", acct: "120987654322", img: "https://i.pravatar.cc/40?img=12" },
@@ -23,11 +22,20 @@ function ContactsList() {
   return (
     <Card className="rounded-2xl h-full">
       <CardContent className="p-4 h-full flex flex-col">
+        {/* Actions: 4 icons in a compact grid on mobile, buttons with labels on lg+ */}
         <div className="grid grid-cols-4 gap-2">
-          <Button variant="outline" className="rounded-xl justify-start gap-2"><Send className="size-4" /> Transfer</Button>
-          <Button variant="outline" className="rounded-xl justify-start gap-2"><CreditCard className="size-4" /> Payment</Button>
-          <Button variant="outline" className="rounded-xl justify-start gap-2"><Landmark className="size-4" /> Virtual Acc</Button>
-          <Button variant="outline" className="rounded-xl justify-start gap-2"><Plus className="size-4" /> Top Up</Button>
+          <Button variant="outline" className="rounded-xl justify-center lg:justify-start gap-2 text-xs lg:text-sm">
+            <Send className="size-4" /> <span className="hidden lg:inline">Transfer</span>
+          </Button>
+          <Button variant="outline" className="rounded-xl justify-center lg:justify-start gap-2 text-xs lg:text-sm">
+            <CreditCard className="size-4" /> <span className="hidden lg:inline">Payment</span>
+          </Button>
+          <Button variant="outline" className="rounded-xl justify-center lg:justify-start gap-2 text-xs lg:text-sm">
+            <Landmark className="size-4" /> <span className="hidden lg:inline">Virtual Acc</span>
+          </Button>
+          <Button variant="outline" className="rounded-xl justify-center lg:justify-start gap-2 text-xs lg:text-sm">
+            <Plus className="size-4" /> <span className="hidden lg:inline">Top Up</span>
+          </Button>
         </div>
 
         <div className="mt-4">
@@ -163,13 +171,16 @@ export default function TransferPage() {
   return (
     <>
       <Header />
-      <div className="space-y-6">
+      <div className="space-y-6 px-4 sm:px-6">
         <h2 className="text-xl font-extrabold">Transfer</h2>
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="xl:col-span-1 h-[70vh]"><ContactsList /></div>
-          <div className="xl:col-span-2 space-y-6">
+          {/* On mobile: show lists below the form for quicker action */}
+          <div className="xl:col-span-2 space-y-6 order-2 xl:order-none">
             <RecentTransfers />
             <TransferForm />
+          </div>
+          <div className="xl:col-span-1 h-[70vh] order-1 xl:order-none">
+            <ContactsList />
           </div>
         </div>
       </div>
